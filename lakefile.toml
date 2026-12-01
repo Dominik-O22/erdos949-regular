@@ -1,5 +1,5 @@
 name = "erdos949"
-defaultTargets = ["Erdos949Regular"]
+defaultTargets = ["Erdos949Regular", "Erdos949Singular"]
 
 [leanOptions]
 autoImplicit = false
@@ -11,3 +11,6 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "Erdos949Regular"
+
+[[lean_lib]]
+name = "Erdos949Singular"

@@ -1,25 +1,39 @@
-# Erdős 949 when the continuum is regular
+# Erdős 949: regular continuum, and some singular ones
 
 [Erdős 949](https://www.erdosproblems.com/949): let `S ⊆ ℝ` be sum-free (no `a + b = c` in `S`, `a = b` included). Must there be
 `A ⊆ ℝ \ S` of cardinality continuum with `A + A ⊆ ℝ \ S`?
 
-`Erdos949Regular.lean` proves: **yes, if the cardinality of the continuum is a regular cardinal**, in particular under CH.
-So a negative answer cannot be proved in ZFC, if ZFC is consistent. **The case of a singular continuum is not settled here, so the problem itself stays open.**
+- **Regular continuum (Lean):** yes, if the cardinality of the continuum is a regular cardinal, in particular under CH.
+- **Any continuum (Lean):** yes for every `S` whose midpoint defects are bounded below `𝔠` in the directions of large sets. Yes for every `S` if `𝔠`
+  has the partition property `BP`.
+- **Some models with singular continuum (paper, from the second item):** yes in every extension with `𝔠 = κ` by a `μ`-c.c. forcing, over a model where `κ` is a
+  singular strong limit of cofinality `μ > ω`. In particular after adding `ℵ_{ω₁}` Cohen or random reals to a model of GCH. So `𝔠 = ℵ_{ω₁}` together
+  with a positive answer is consistent, if ZFC is.
+
+A negative answer cannot be proved in ZFC, if ZFC is consistent. **The general singular case is not settled here, so the problem itself stays open.**
+Nothing here shows that it fails anywhere.
 
 | Theorem | Statement |
 |---|---|
-| `erdos_949_of_isRegular` | the statement of [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/949.lean) under the hypothesis `𝔠.IsRegular` |
-| `erdos_949_of_CH` | the same under `𝔠 = ℵ₁` |
-| `no_counterexample` | the general form: any rational vector space of regular uncountable cardinality |
+| `Erdos949Regular.erdos_949_of_isRegular` | the statement of [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/949.lean) under the hypothesis `𝔠.IsRegular` |
+| `Erdos949Regular.erdos_949_of_CH` | the same under `𝔠 = ℵ₁` |
+| `Erdos949Regular.no_counterexample` | the general form: any rational vector space of regular uncountable cardinality |
+| `Erdos949Singular.good_of_low_rank` | any uncountable rational vector space, under the bound on midpoint defects |
+| `Erdos949Singular.good_of_E_closed_chain` | the space is an increasing union of fewer than `κ` small subspaces closed under midpoint defects |
+| `Erdos949Singular.good_of_boundedPartition` | every sum-free `S`, if `cf κ > ω` and `BP(κ)` |
+| `Erdos949Singular.erdos_949_of_low_rank`, `erdos_949_of_boundedPartition` | the same for subsets of `ℝ`, with the conclusion of Formal Conjectures |
+| `Erdos949Singular.sharp` | what a counterexample must look like near every small subspace |
 
-No `sorry`. Axioms: `propext`, `Classical.choice`, `Quot.sound`. The kernels gruszka and nano-lean accept an export of the two main theorems.
-Nobody has refereed the argument besides the author's tools.
+The singular part and the forcing argument are outlined in [docs/singular.md](docs/singular.md).
+
+No `sorry`. Axioms: `propext`, `Classical.choice`, `Quot.sound`. The kernels gruszka and nano-lean accept exports of the main theorems of both parts.
+No human has refereed the argument. AI agents refereed the singular part.
 
 ## Build
 
 Lean 4.33.1 with Mathlib v4.33.1: `lake exe cache get && lake build`.
 
-## Idea
+## Idea (regular case)
 
 Let `V` be the vector space, `κ = |V|` regular, "small" = of size `< κ`. Suppose every `A` with `A` and `A + A` off `S` is small.
 
@@ -45,9 +59,13 @@ Regularity is used only to enclose small sets in small closed subspaces.
 - [1337isnot1337/solved-conjectures, issue 950](https://github.com/1337isnot1337/solved-conjectures/issues/950) (27 November 2026): positive upper Banach
   density, and missing midpoints. [MIDPOINT-DEFECTS.md](https://github.com/1337isnot1337/solved-conjectures/blob/845801f2ec17595147800f678866d2db4658fd4f/research/erdos-949-sum-free-avoidance/MIDPOINT-DEFECTS.md)
   has step 1 for countable subspaces, for every continuum, and the start of step 2: dyadic multiples of a difference that occurs `𝔠` times avoid `S`.
-- [PR 151775](https://github.com/lefttosolve2/open-math-agents/pull/151775) on open-math-agents (30 November 2026, open) also has the midpoint lemma of step 1.
+- [PR 151775](https://github.com/lefttosolve2/open-math-agents/pull/151775) on open-math-agents (30 November 2026, open) also has the midpoint lemma of step 1. It also proves,
+  at any continuum, the case that `|S ∩ (S − d)| ≤ κ < 𝔠` for all `d ≠ 0` outside a set of size `< 𝔠`. That is a special case of `erdos_949_of_low_rank`.
+- P. Koszmider, *Universal matrices and strongly unbounded functions*, Math. Res. Lett. 9 (2002): models with strongly unbounded functions on `ℵ_{ω₁}`, where `BP`
+  fails. The argument of Corollary 3 (chain condition plus Erdős-Rado in the ground model) is standard.
 
-None of these cases needs an assumption on the continuum, and for a singular continuum they cover sets that the theorem here does not.
-We found step 1 independently. We have not seen the rest of step 2 or steps 3 and 4 elsewhere (keyword searches on GitHub and the web, not exhaustive).
+None of the cases above needs an assumption on the continuum, except the last item. For a singular continuum they cover sets that the regular theorem does not.
+We found step 1 independently. We have not seen the rest of step 2, steps 3 and 4, or any result on singular continuum in forcing extensions elsewhere (keyword searches on GitHub,
+arXiv and the web, not exhaustive; MathSciNet and the problem's thread not checked).
 
 The proof and the Lean code were written by Claude (AI agents). License: Apache-2.0.
