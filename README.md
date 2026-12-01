@@ -4,7 +4,7 @@
 `A ⊆ ℝ \ S` of cardinality continuum with `A + A ⊆ ℝ \ S`?
 
 `Erdos949Regular.lean` proves: **yes, if the cardinality of the continuum is a regular cardinal**, in particular under CH.
-So a negative answer cannot be proved in ZFC. **The case of a singular continuum is not settled here, so the problem itself stays open.**
+So a negative answer cannot be proved in ZFC, if ZFC is consistent. **The case of a singular continuum is not settled here, so the problem itself stays open.**
 
 | Theorem | Statement |
 |---|---|
@@ -35,10 +35,19 @@ Regularity is used only to enclose small sets in small closed subspaces.
 
 ## Other work
 
-- `|S| < 𝔠` and Sidon `S`: AlphaProof (in Formal Conjectures). `S` with the Baire property: a comment of P. Chojecki on the problem's forum.
-- [1337isnot1337/solved-conjectures, issue 950](https://github.com/1337isnot1337/solved-conjectures/issues/950): positive Banach density, and step 1 above (missing midpoints).
-- [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents): the null case, and reductions including PR 151775, which also has step 1.
+- `|S| < 𝔠` and Sidon `S`: AlphaProof (in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/949.lean)).
+- `S` bounded above or below, and `S` not spanning `ℝ` over `ℚ`: [conjectures.io](https://github.com/conjectures-io/conjectures-contribution/blob/main/contributions/erdos-949/index.md) (Lean).
+- Lebesgue measurable `S`: [erdosproblemaday, report 949](https://erdosproblemaday.com/report/949) (28 July 2026), in ZFC, with `A` perfect or an interval.
+  In Lean on [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents): a Steinhaus lemma in reduction R1 for positive measure
+  and the null case in R1.H1. Both are stated there for maximal `S`, but the arguments work for every sum-free `S`.
+- `S` with the Baire property: a comment of P. Chojecki on the problem's forum. The erdosproblemaday report points out that the argument
+  leaves out the sums `a + a`, and repairs it.
+- [1337isnot1337/solved-conjectures, issue 950](https://github.com/1337isnot1337/solved-conjectures/issues/950) (27 November 2026): positive upper Banach
+  density, and missing midpoints. [MIDPOINT-DEFECTS.md](https://github.com/1337isnot1337/solved-conjectures/blob/845801f2ec17595147800f678866d2db4658fd4f/research/erdos-949-sum-free-avoidance/MIDPOINT-DEFECTS.md)
+  has step 1 for countable subspaces, for every continuum, and the start of step 2: dyadic multiples of a difference that occurs `𝔠` times avoid `S`.
+- [PR 151775](https://github.com/lefttosolve2/open-math-agents/pull/151775) on open-math-agents (30 November 2026, open) also has the midpoint lemma of step 1.
 
-Step 1 was found here independently, the other steps are new to our knowledge (keyword searches on GitHub and the web, not exhaustive).
+None of these cases needs an assumption on the continuum, and for a singular continuum they cover sets that the theorem here does not.
+We found step 1 independently. We have not seen the rest of step 2 or steps 3 and 4 elsewhere (keyword searches on GitHub and the web, not exhaustive).
 
 The proof and the Lean code were written by Claude (AI agents). License: Apache-2.0.
