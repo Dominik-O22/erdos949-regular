@@ -61,7 +61,7 @@ with E(z) ⊆ W for all z ∈ W.
 *Proof.* (a) The span is the image of the finitely supported maps X → ℚ. (b) Put Y₀ = X and
 
 ```math
-Y_{n+1}=\operatorname{span}\Bigl(Y_n\cup\bigcup_{z\in Y_n}E(z)\Bigr).
+Y_{n+1}=\mathrm{span}\Bigl(Y_n\cup\bigcup_{z\in Y_n}E(z)\Bigr).
 ```
 
 Each Yₙ is small by induction: the union of fewer than κ small sets is small because κ is regular. W = ⋃ₙ Yₙ is small
@@ -433,7 +433,7 @@ k(v) ≤ j and Θ₂ ⊆ M₇(Θ₀) of size λ that inherits from Θ and has 8(
 In(q, x) and In(8, v) hold. For p ∈ {8, 16, 32} and y ∈ 𝒲:
 
 ```math
-\text{(D)}\qquad \mathrm{In}(p,y)\quad\text{or}\quad p(e+m+y)\notin S\ \text{ for all } m\in\operatorname{mids}(\Theta_3).
+\text{(D)}\qquad \mathrm{In}(p,y)\quad\text{or}\quad p(e+m+y)\notin S\ \text{ for all } m\in\mathrm{mids}(\Theta_3).
 ```
 
 Every cardinal listed in Step 2 is below |W_{k(v)}| ≤ |W_j| < λ.
@@ -571,7 +571,7 @@ theorem, and ℝ has a Hamel basis of size 𝔠.
 *Proof.* Assume NoGood, so every E_z is small (2.3). Put
 
 ```math
-r(F)=\sup\lbrace|E_z|:\ z\in\operatorname{span}(b_i:i\in F)\rbrace.
+r(F)=\sup\lbrace|E_z|:\ z\in\mathrm{span}(b_i:i\in F)\rbrace.
 ```
 
 The span is countable and cf κ > ω, so r(F) < κ. Given c < κ, BP(I) gives H and ρ. Let Θ = {b_i : i ∈ H}, so |Θ| > c.
