@@ -3,7 +3,9 @@
 `V` is a vector space over ℚ, `κ = |V|` uncountable, `S ⊆ V` sum-free (no `a + b = c`, `a = b` included). *Good*: `A` with `A` and `A + A` off `S`.
 For `z ∈ V`
 
-$$E_z=\{b\in S:\ b+z\in S,\ b+z/2\notin S\}$$
+```math
+E_z=\lbrace b\in S:\ b+z\in S,\ b+z/2\notin S\rbrace
+```
 
 is the set of midpoint defects in direction `z`. `M(Θ)` is the set of averages of `2^26` points of `Θ`, repetitions allowed.
 
@@ -11,7 +13,9 @@ is the set of midpoint defects in direction `z`. `M(Θ)` is the set of averages 
 
 Suppose for every `c < κ` there are `Θ ⊆ V` with `|Θ| > c` and `ρ < κ` such that
 
-$$|E_{p(y-x)}|\le\rho\qquad(x,y\in M(\Theta),\ p\in\mathbb N).$$
+```math
+|E_{p(y-x)}|\le\rho\qquad(x,y\in M(\Theta),\ p\in\mathbb N).
+```
 
 Then there is a good set of size `κ`.
 

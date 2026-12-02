@@ -24,11 +24,15 @@ $$A\cap S=\emptyset\qquad\text{and}\qquad a+b\notin S\ \ (a,b\in A,\ a=b\text{ a
 **NoGood** means that every good set has size < κ. "Small" means of size < κ. Dyadic numbers are k/2ⁿ with k, n ∈ ℕ.
 For z, l ∈ V, a ratio r ∈ ℚ, a subspace W, e ∈ V and q ∈ ℚ put [Lean: `Ez`, `Brl`, `Xq`]
 
-$$E_z=\{b\in S:\ b+z\in S,\ b+\tfrac12z\notin S\},$$
+```math
+E_z=\lbrace b\in S:\ b+z\in S,\ b+\tfrac12z\notin S\rbrace,
+```
 
-$$B(r,l)=\{a:\ a\notin S,\ 2a\notin S,\ a+l\in S,\ r(a-l)\in S\},$$
+$$B(r,l)=\lbrace a:\ a\notin S,\ 2a\notin S,\ a+l\in S,\ r(a-l)\in S\rbrace,$$
 
-$$X_q(e)=\{y\in W:\ q(e+y)\in S\}.$$
+```math
+X_q(e)=\lbrace y\in W:\ q(e+y)\in S\rbrace.
+```
 
 E_z is the set of **midpoint defects** in direction z. Note E_0 = ∅. W is **E-closed** if E_z ⊆ W for every z ∈ W.
 
@@ -56,7 +60,9 @@ with E(z) ⊆ W for all z ∈ W.
 
 *Proof.* (a) The span is the image of the finitely supported maps X → ℚ. (b) Put Y₀ = X and
 
-$$Y_{n+1}=\operatorname{span}\Bigl(Y_n\cup\bigcup_{z\in Y_n}E(z)\Bigr).$$
+```math
+Y_{n+1}=\operatorname{span}\Bigl(Y_n\cup\bigcup_{z\in Y_n}E(z)\Bigr).
+```
 
 Each Yₙ is small by induction: the union of fewer than κ small sets is small because κ is regular. W = ⋃ₙ Yₙ is small
 because cf κ > ω, it is a subspace, and z ∈ Yₙ gives E(z) ⊆ Yₙ₊₁. ∎
@@ -82,13 +88,13 @@ So b ∈ W, and e = b/q − x ∈ W, a contradiction. ∎
 
 **Lemma 2.5** [Lean: `dyadic_mem`, `diff_not_mem`]. Same hypotheses. For x, y ∈ X_q(e) and dyadic r ∈ [0, 1],
 
-$$q\,r\,(x-y)\notin S.$$
+$$q\thinspace r\thinspace(x-y)\notin S.$$
 
 *Proof.* The set D = {v : y + v ∈ X_q(e)} is midpoint-closed by 2.4 and contains 0 and x − y. By induction on n it contains
 (k/2ⁿ)(x − y) for k ≤ 2ⁿ: an odd numerator 2m + 1 over 2ⁿ⁺¹ gives the midpoint of m/2ⁿ and (m+1)/2ⁿ. So both
 q(e + y) and q(e + y + r(x − y)) lie in S. If q r (x − y) ∈ S, then
 
-$$q(e+y)+q\,r\,(x-y)=q\bigl(e+y+r(x-y)\bigr)\in S$$
+$$q(e+y)+q\thinspace r\thinspace(x-y)=q\bigl(e+y+r(x-y)\bigr)\in S$$
 
 is a sum of two elements of S lying in S. ∎
 
@@ -108,7 +114,9 @@ $$2^J(e+u)\in S.$$
 apply 2.1 to C = {x : x ∉ S, 2x ∉ S}. Given a small X, the failure of Z = X ∪ {s₀} gives a small E-closed W ⊇ X ∪ {s₀} and
 e ∉ W with 2^J(e + W) ∩ S = ∅. Some u ∈ W has 2^{J+1}(e + u) ∉ S. Otherwise u = 0 and u = s₀/2^{J+1} give
 
-$$2^{J+1}e\in S,\qquad 2^{J+1}e+s_0\in S,$$
+```math
+2^{J+1}e\in S,\qquad 2^{J+1}e+s_0\in S,
+```
 
 a sum of two elements of S lying in S. Put x = 2^J(e + u). Then x ∉ S and 2x ∉ S. Also x ∉ X, since x ∈ W would put e in W.
 For y ∈ X,
@@ -121,7 +129,9 @@ cf κ > ω. ∎
 **Lemma 2.8** [Lean: `rule`]. Let W be a subspace, e ∉ W, q ≠ 0, and q' ∈ ℚ with B(q'/q, l) ⊆ W for every l ∈ W. If
 y ∈ X_q(e) and z ∈ X_{q'}(e), then
 
-$$m=\tfrac12(y+z)\in X_q(e)\cup X_{2q}(e).$$
+```math
+m=\tfrac12(y+z)\in X_q(e)\cup X_{2q}(e).
+```
 
 *Proof.* Otherwise a = q(e + m) has a ∉ S and 2a ∉ S. With l = (q/2)(y − z) ∈ W,
 
@@ -139,13 +149,17 @@ z₁, z₂ ∈ X₁(e). Then r(z₁ − z₂) ∉ S for every dyadic r ≥ 0.
 
 *Proof.* Write r = k/2ⁿ, choose J with 4k ≤ 2^J, and take u ∈ X_{2^J}(e) by 2.7. Lemma 2.8 with q = 2^J and q' = 1 gives
 
-$$\tfrac12(u+z)\in X_{2^J}(e)\cup X_{2^{J+1}}(e)\qquad(z\in X_1(e)).$$
+```math
+\tfrac12(u+z)\in X_{2^J}(e)\cup X_{2^{J+1}}(e)\qquad(z\in X_1(e)).
+```
 
 Apply it to z₂, to m = (z₁ + z₂)/2 (in X₁(e) by 2.4), and to z₁. The three points are p, p + d, p + 2d with d = (z₁ − z₂)/4,
 so two of them lie in the same X_{2^{J'}}, J' ∈ {J, J + 1}, and differ by d or 2d. Lemma 2.5 with q = 2^{J'} and the ratio
 4k/2^{n+J'} or 2k/2^{n+J'} (both at most 1) gives
 
-$$2^{J'}\cdot\frac{4k}{2^{n+J'}}\cdot\frac{z_1-z_2}{4}=\frac{k}{2^n}(z_1-z_2)\notin S,$$
+```math
+2^{J'}\cdot\frac{4k}{2^{n+J'}}\cdot\frac{z_1-z_2}{4}=\frac{k}{2^n}(z_1-z_2)\notin S,
+```
 
 and the same with 2k and (z₁ − z₂)/2 in the other case. ∎
 
@@ -159,7 +173,9 @@ q ∈ ℕ, then q(f + f') ∉ S.
 *Proof.* Suppose q(f + f') ∈ S, so f' ∈ X_q(f). Also 0 ∈ X₁(f). Lemma 2.8 with (q, q') = (1, q) gives f'/2 ∈ X₁(f) ∪ X₂(f).
 Take u ∈ X₄(f) by 2.7 with J = 2. Lemma 2.8 with q = 4 and q' ∈ {1, 2, q} gives
 
-$$\tfrac12u,\qquad \tfrac12\bigl(u+\tfrac12f'\bigr),\qquad \tfrac12(u+f')\ \in\ X_4(f)\cup X_8(f).$$
+```math
+\tfrac12u,\qquad \tfrac12\bigl(u+\tfrac12f'\bigr),\qquad \tfrac12(u+f')\ \in\ X_4(f)\cup X_8(f).
+```
 
 These are p, p + d, p + 2d with d = f'/4. Two of them lie in the same X_Q, Q ∈ {4, 8}, and differ by d or 2d. In each of the
 four cases Lemma 2.5 (ratio 1, 1/2, 1/2 or 1/4) gives f' ∉ S, because
@@ -192,7 +208,9 @@ for every subspace w ⊇ Θ, and |M_n(Θ)| ≤ max(|Θ|, ℵ₀). M_n(Θ) is the
 
 **Flatness** [Lean: `Flat`, `Cnd`]. For a subspace w, N ∈ ℕ, Θ₀ ⊆ w and e ∉ w, **Flat(w, N, Θ₀, e)** means
 
-$$p(e+v)\notin E_{p(y-x)}\qquad(x,y\in M_N(\Theta_0),\ p\ge1\text{ in }\mathbb N,\ v\in w).$$
+```math
+p(e+v)\notin E_{p(y-x)}\qquad(x,y\in M_N(\Theta_0),\ p\ge1\text{ in }\mathbb N,\ v\in w).
+```
 
 Write Cnd(e, p, v) = {θ : p(e + θ + v) ∈ S}.
 
@@ -219,7 +237,7 @@ mids(Θ') ∩ X = ∅.
 *Proof.* By Zorn, take a maximal A ⊆ Θ with mids(A) ∩ X = ∅, and suppose |A| < |Θ|. Let Y = mids(Θ) ∩ X. For t ∈ Θ \ A, the set
 A ∪ {t} fails, so t ∈ Y (from (t+t)/2 = t) or (t + a)/2 ∈ Y for some a ∈ A. Hence
 
-$$\Theta\subseteq A\cup Y\cup\{2m-a:\ m\in Y,\ a\in A\},$$
+$$\Theta\subseteq A\cup Y\cup\lbrace2m-a:\ m\in Y,\ a\in A\rbrace,$$
 
 whose size is less than |Θ| by cardinal arithmetic, since |Θ| is infinite. ∎
 
@@ -242,7 +260,9 @@ size < |Θ|, and 3.2 gives Θ' ⊆ Θ of full size whose midpoints avoid every C
 **Lemma 3.5** [Lean: `glue_lvl`]. Let (W_i) be a chain, T ⊆ V and k : V → ι. Suppose that for each l ∈ ι there is A ⊆ T such
 that |A| is regular, |A| > |W_l| and |A| > |ι|, A is good, and
 
-$$a+x\notin S\qquad(a\in A,\ x\in T\cap W_l,\ k(x)\le l).$$
+```math
+a+x\notin S\qquad(a\in A,\ x\in T\cap W_l,\ k(x)\le l).
+```
 
 Then NoGood fails.
 
@@ -282,7 +302,9 @@ them uniformly, which matters when κ is singular.
 
 *Proof.* Suppose not. For x ∈ V put
 
-$$\mathrm{Nb}(x)=\bigcup_{m\le n,\ k'\le 2^n}\Bigl(E_{(x-l)/2^m}-l-\tfrac{k'}{2^m}(x-l)\Bigr),$$
+```math
+\mathrm{Nb}(x)=\bigcup_{m\le n,\ k'\le 2^n}\Bigl(E_{(x-l)/2^m}-l-\tfrac{k'}{2^m}(x-l)\Bigr),
+```
 
 a finite union of small sets (2.3), and choose lv(x) with |W_{lv(x)}| > |Nb(x)|. Apply 3.5 with T = B(r, l) and k = lv.
 Given j, take λ from 4.1, a set A as in the lemma with |A| > λ, and D ⊆ A with |D| = λ. Let Γ = {x ∈ W_j : lv(x) ≤ j}, of
@@ -302,7 +324,9 @@ Flat(w, N, Θ₀, e). Fix N ≥ 26.
 
 *Proof.* Suppose it fails for c and j. Then every flat (w, N, Θ₀, e) with w ⊇ W_j satisfies
 
-$$|M_1(\Theta_0)\cap(S-e)|\le c.\qquad(*)$$
+```math
+|M_1(\Theta_0)\cap(S-e)|\le c.\qquad(*)
+```
 
 Apply 3.5 with T = V (k plays no role). Given l, take λ from 4.1 for c and l, and from (HL_N) for λ and max(l, j) a flat
 (w, N, Θ₁, e) with w ⊇ W_l ∪ W_j and |Θ₁| > λ. Shrink to Θ₀ ⊆ Θ₁ of size λ (3.1a).
@@ -339,7 +363,9 @@ $$q(e+\theta+x)\in S\qquad(\theta\in\Theta).$$
 *Proof.* Suppose not. For each x ∈ S there are c_x and j_x where it fails. Choose k_x ≥ j_x with |W_{k_x}| > c_x. Then every
 block with w ⊇ W_{k_x} has
 
-$$|\{\theta\in\Theta:\ q(e+\theta+x)\in S\}|\le|W_{k_x}|,$$
+```math
+|\lbrace\theta\in\Theta:\ q(e+\theta+x)\in S\rbrace|\le|W_{k_x}|,
+```
 
 since a larger such set would itself be a block of size > c_x for which x works. Apply 3.5 with T = qS and the level
 k(qx) = k_x. Given l, take λ from 4.1 and a block QB_q(w, e, Θ₀, Θ) with w ⊇ W_l and |Θ| = λ (4.4, then shrink). Let
@@ -387,11 +413,13 @@ In both cases 3.5 contradicts NoGood. ∎
 
 *Step 2 (levels).* Let c(r, l) be as in 4.2. For v ∈ V put
 
-$$\mathrm{Dirs}(x,v)=\{2x,\ 4x,\ 8x,\ 16x,\ 4(x-v),\ 2(x-v),\ 2(x-3v),\ -4v,\ -2v,\ 4x-6v\}.$$
+$$\mathrm{Dirs}(x,v)=\lbrace2x,\ 4x,\ 8x,\ 16x,\ 4(x-v),\ 2(x-v),\ 2(x-3v),\ -4v,\ -2v,\ 4x-6v\rbrace.$$
 
 Choose k(v) ∈ ι such that |W_{k(v)}| exceeds the finitely many cardinals
 
-$$c\Bigl(\tfrac{p'}{2^n},\ 2^{n-1}(w_1-w_2)\Bigr)\quad\text{and}\quad|E_z|$$
+```math
+c\Bigl(\tfrac{p'}{2^n},\ 2^{n-1}(w_1-w_2)\Bigr)\quad\text{and}\quad|E_z|
+```
 
 for n ∈ {3, 4}, p' ∈ {1, q}, w₁ ∈ {v, v/2, (v + x)/2}, w₂ ∈ {0, x} and z ∈ Dirs(x, v). Since x and q are fixed, k depends on v
 alone.
@@ -404,7 +432,9 @@ k(v) ≤ j and Θ₂ ⊆ M₇(Θ₀) of size λ that inherits from Θ and has 8(
 3.4 with n = 7 (7 + 18 = 25 ≤ N) gives Θ₃ ⊆ M₂₅(Θ₀) of size λ. Write In(p, y) for p(e + Θ₃ + y) ⊆ S. By inheritance In(1, 0),
 In(q, x) and In(8, v) hold. For p ∈ {8, 16, 32} and y ∈ 𝒲:
 
-$$\text{(D)}\qquad \mathrm{In}(p,y)\quad\text{or}\quad p(e+m+y)\notin S\ \text{ for all } m\in\operatorname{mids}(\Theta_3).$$
+```math
+\text{(D)}\qquad \mathrm{In}(p,y)\quad\text{or}\quad p(e+m+y)\notin S\ \text{ for all } m\in\operatorname{mids}(\Theta_3).
+```
 
 Every cardinal listed in Step 2 is below |W_{k(v)}| ≤ |W_j| < λ.
 
@@ -424,7 +454,9 @@ y = (w₁ + w₂)/2 ∈ 𝒲. Then In(P, y) or In(2P, y).
 Otherwise (D) at P and at 2P gives P(e + m + y) ∉ S and 2P(e + m + y) ∉ S for all m ∈ mids(Θ₃) ⊇ Θ₃. With
 l = (P/2)(w₁ − w₂), each a = P(e + θ + y), θ ∈ Θ₃, has a ∉ S, 2a ∉ S and
 
-$$a+l=P(e+\theta+w_1)\in S,\qquad \tfrac{p'}{P}(a-l)=p'(e+\theta+w_2)\in S,$$
+```math
+a+l=P(e+\theta+w_1)\in S,\qquad \tfrac{p'}{P}(a-l)=p'(e+\theta+w_2)\in S,
+```
 
 so a ∈ B(p'/P, l), where p'/P ≤ 5/8 is dyadic. For θ, θ' ∈ Θ₃,
 
@@ -449,11 +481,15 @@ w₁ = v/2 gives In(8 or 16, (v+2x)/4).
 - In(16, (v+2x)/4): by (b'), In(16, (v+x)/4) or In(16, (v+3x)/4), each at distance x/4 from (v+2x)/4. Step 6 applies.
 - In(8, (v+2x)/4): pick θ for F = {v, 3v/4, 5v/8} and put s₀ = 8(e + θ + v) ∈ S. Then
 
-$$s_0+(-4v)=8(e+\theta+\tfrac v2)\in S\ \Rightarrow\ 8(e+\theta+\tfrac34v)\in S,$$
+```math
+s_0+(-4v)=8(e+\theta+\tfrac v2)\in S\ \Rightarrow\ 8(e+\theta+\tfrac34v)\in S,
+```
 
 $$8(e+\theta+\tfrac34v)+(-2v)=8(e+\theta+\tfrac v2)\in S\ \Rightarrow\ 8(e+\theta+\tfrac58v)\in S,$$
 
-$$s_0+(4x-6v)=8(e+\theta+\tfrac{v+2x}4)\in S\ \Rightarrow\ s_0+2x-3v=8(e+\theta+\tfrac58v)+2x\in S.$$
+```math
+s_0+(4x-6v)=8(e+\theta+\tfrac{v+2x}4)\in S\ \Rightarrow\ s_0+2x-3v=8(e+\theta+\tfrac58v)+2x\in S.
+```
 
 So b = 8(e + θ + 5v/8) contradicts (N2).
 
@@ -462,11 +498,15 @@ In(8 or 16, (v+x)/4).
 - In(16, (v+x)/4): by (b), In(16, v/4) or In(16, (v+2x)/4), each at distance x/4. Step 6 applies.
 - In(8, (v+x)/4): pick θ for F = {v, (3v+x)/4, (5v+x)/8} and put s₀ = 8(e + θ + v). Then
 
-$$s_0+4(x-v)=8(e+\theta+\tfrac{v+x}2)\in S\ \Rightarrow\ 8(e+\theta+\tfrac{3v+x}4)\in S,$$
+```math
+s_0+4(x-v)=8(e+\theta+\tfrac{v+x}2)\in S\ \Rightarrow\ 8(e+\theta+\tfrac{3v+x}4)\in S,
+```
 
 $$8(e+\theta+\tfrac{3v+x}4)+2(x-v)=8(e+\theta+\tfrac{v+x}2)\in S\ \Rightarrow\ 8(e+\theta+\tfrac{5v+3x}8)\in S,$$
 
-$$s_0+2(x-3v)=8(e+\theta+\tfrac{v+x}4)\in S\ \Rightarrow\ 8(e+\theta+\tfrac{5v+x}8)\in S.$$
+```math
+s_0+2(x-3v)=8(e+\theta+\tfrac{v+x}4)\in S\ \Rightarrow\ 8(e+\theta+\tfrac{5v+x}8)\in S.
+```
 
 So b = 8(e + θ + (5v+x)/8) has b + 2x = 8(e + θ + (5v+3x)/8) ∈ S and contradicts (N2).
 
@@ -481,7 +521,9 @@ to points of M_{≤25}(Θ₀) ⊆ M₂₆(Θ₀).
 subspace Γ with |Γ| < κ such that for every subspace w ⊇ Γ, every Θ ⊆ w with |Θ| > c and every e ∉ w there are p ≥ 1,
 v ∈ w and x, y ∈ M₂₆(Θ) with
 
-$$p(e+v)\in E_{p(y-x)}.$$
+```math
+p(e+v)\in E_{p(y-x)}.
+```
 
 In other words, no Flat(w, 26, Θ, e) with w ⊇ Γ and |Θ| > c exists. The corollary in section 8 needs this lemma only because
 the proof of 6.2 goes through it.
@@ -496,7 +538,9 @@ choice Γ = W_j would give a flat (w ⊇ W_j, 26, Θ, e) with |Θ| > c. That is 
 **Proposition 6.2** [Lean: `good_of_low_rank`]. Let κ > ℵ₀. Suppose that for every c < κ there are Θ ⊆ V with |Θ| > c and
 ρ < κ such that
 
-$$|E_{p(y-x)}|\le\rho\qquad(x,y\in M_{26}(\Theta),\ p\in\mathbb N).$$
+```math
+|E_{p(y-x)}|\le\rho\qquad(x,y\in M_{26}(\Theta),\ p\in\mathbb N).
+```
 
 Then V has a good set of size κ.
 
@@ -504,7 +548,9 @@ Then V has a good set of size κ.
 from 6.1, and Θ₁, ρ from the hypothesis for c. Shrink to Θ ⊆ Θ₁ with |Θ| = c⁺, so |M₂₆(Θ)| ≤ max(c⁺, ℵ₀) < κ. Let D be the
 union of the sets E_{p(y−x)} over x, y ∈ M₂₆(Θ) and p ∈ ℕ. Then
 
-$$|D|\le|M_{26}(\Theta)|^2\cdot\aleph_0\cdot\rho<\kappa.$$
+```math
+|D|\le|M_{26}(\Theta)|^2\cdot\aleph_0\cdot\rho\lt\kappa.
+```
 
 Let w = span(Γ ∪ Θ ∪ D), small by 2.2(a), and e ∉ w. Lemma 6.1 gives p ≥ 1 and v ∈ w with p(e + v) ∈ D ⊆ w, so e ∈ w, a
 contradiction. ∎
@@ -524,7 +570,9 @@ theorem, and ℝ has a Hamel basis of size 𝔠.
 
 *Proof.* Assume NoGood, so every E_z is small (2.3). Put
 
-$$r(F)=\sup\{|E_z|:\ z\in\operatorname{span}(b_i:i\in F)\}.$$
+```math
+r(F)=\sup\lbrace|E_z|:\ z\in\operatorname{span}(b_i:i\in F)\rbrace.
+```
 
 The span is countable and cf κ > ω, so r(F) < κ. Given c < κ, BP(I) gives H and ρ. Let Θ = {b_i : i ∈ H}, so |Θ| > c.
 Every point of M₂₆(Θ) lies in the span of at most 2²⁶ of the b_i with i ∈ H [Lean: `M_span`]. So for x, y ∈ M₂₆(Θ) and p ∈ ℕ,
@@ -581,11 +629,13 @@ N[G] every sum-free S ⊆ ℝ has A ⊆ ℝ \ S with |A| = 𝔠 and A + A ⊆ �
 r and c < κ, let f(F) be the least γ with r(F) ≤ κ_γ. Let ν = max(c, μ) and ϑ = ℶ_{m−1}(ν)⁺. Then ϑ < κ, because κ is a strong
 limit. Colour each m-element A ⊆ ϑ by
 
-$$\chi(A)=\max\{f(F):\ F\subseteq A\}<\mu,$$
+$$\chi(A)=\max\lbrace f(F):\ F\subseteq A\rbrace\lt\mu,$$
 
 a finite maximum that includes F = ∅. There are at most ν colours. The Erdős-Rado theorem,
 
-$$\beth_{m-1}(\nu)^+\to(\nu^+)^m_\nu,$$
+```math
+\beth_{m-1}(\nu)^+\to(\nu^+)^m_\nu,
+```
 
 gives H ⊆ ϑ with |H| = ν⁺ > c on which χ is constant, equal to some γ. Every F ⊆ H with |F| ≤ m lies in an m-element subset of
 H, so r(F) ≤ κ_γ. Take ρ = κ_γ.
@@ -601,7 +651,9 @@ Now work in N[G]. Let r map the finite subsets of κ (the same sets as in N) to 
 F ↦ κ_{g(F)} and c' = max(|c|^N, μ) < κ. This gives H ∈ N with |H|^N > c' and ρ < κ. By (F1), |H| is the same in N[G], since
 |H|^N > μ. Also c ≤ |c|^N ≤ c' because c is a cardinal of N[G]. So |H| > c in N[G], and
 
-$$r(F)\le\kappa_{f(F)}\le\kappa_{g(F)}\le\rho\qquad(F\subseteq H,\ |F|\le m).$$
+```math
+r(F)\le\kappa_{f(F)}\le\kappa_{g(F)}\le\rho\qquad(F\subseteq H,\ |F|\le m).
+```
 
 *Step 3: apply Theorem 2 in N[G].* N[G] is a model of ZFC, so Theorem 2 holds there (section 7). In N[G], |ℝ| = 𝔠 = κ, ℝ has a
 Hamel basis indexed by a set of size κ, cf 𝔠 > ω by König, and BP(κ) holds by Step 2. Theorem 2 gives the good set. ∎
