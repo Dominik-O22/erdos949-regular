@@ -36,10 +36,10 @@ lemma mk_M_le (Θ : Set V) (n : ℕ) : #(M Θ n) ≤ max #Θ ℵ₀ := by
     rw [mk_setProd]
     exact mul_le_of_le (le_max_right _ _) ih ih
 
-/-- **Sharp form.** If `S` has no good set of full size there are `c < |V|` and a small subspace `Γ` such that for every subspace
+/-- **Local form**, a necessary condition on a counterexample. If `S` has no good set of full size there are `c < |V|` and a small subspace `Γ` such that for every subspace
 `w ⊇ Γ`, every `Θ ⊆ w` with more than `c` points and every `e ∉ w`, some class `p (e + w)`, `p ≥ 1`, contains a midpoint defect in a
 direction `p (y - x)` with `x, y` averages of `2 ^ 26` points of `Θ`. -/
-theorem sharp (S : Set V) (hS : SumFree S) (hunc : ℵ₀ < #V) (hg : NoGood S) :
+theorem local_form (S : Set V) (hS : SumFree S) (hunc : ℵ₀ < #V) (hg : NoGood S) :
     ∃ c < #V, ∃ Γ : Submodule ℚ V, #Γ < #V ∧ ∀ w ≥ Γ, ∀ Θ : Set V, Θ ⊆ w → c < #Θ → ∀ e ∉ w,
       ∃ p : ℕ, p ≠ 0 ∧ ∃ v ∈ w, ∃ x ∈ M Θ 26, ∃ y ∈ M Θ 26, (p : ℚ) • (e + v) ∈ Ez S ((p : ℚ) • (y - x)) := by
   classical

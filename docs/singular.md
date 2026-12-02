@@ -15,7 +15,7 @@ $$|E_{p(y-x)}|\le\rho\qquad(x,y\in M(\Theta),\ p\in\mathbb N).$$
 
 Then there is a good set of size `κ`.
 
-Local form (Lean: `sharp`): if there is no good set of size `κ`, there are `c < κ` and a subspace `Γ`, `|Γ| < κ`, such that for every subspace `w ⊇ Γ`,
+Local form (Lean: `local_form`), a necessary condition on a counterexample: if there is no good set of size `κ`, there are `c < κ` and a subspace `Γ`, `|Γ| < κ`, such that for every subspace `w ⊇ Γ`,
 every `Θ ⊆ w` with `|Θ| > c` and every `e ∉ w`, some `p(e + v)` with `p ≥ 1`, `v ∈ w` lies in `E_{p(y-x)}` for some `x, y ∈ M(Θ)`.
 
 *Outline.* Assume every good set has size `< κ`. The regular case is `Erdos949Regular`, so let `κ` be singular. The midpoints `b + z/2`, `b ∈ E_z`, form
@@ -47,18 +47,16 @@ Corollary (Lean: `good_of_E_closed_chain`): the same conclusion holds if `V` is 
 
 ## Corollary 3 (paper, not in Lean)
 
-Let `κ` be a singular strong limit cardinal of cofinality `μ > ω` and `P` a `μ`-c.c. forcing with `𝔠 = κ` in the extension. In the extension every
-sum-free `S ⊆ ℝ` has `A` of size `𝔠` with `A` and `A + A` off `S`.
+Suppose that in the ground model `κ` is a singular strong limit cardinal of cofinality `μ > ω`, and let `P` be a `μ`-c.c. forcing with `𝔠 = κ` in the
+extension. In the extension every sum-free `S ⊆ ℝ` has `A` of size `𝔠` with `A` and `A + A` off `S`. Example: add `ℵ_{ω₁}` Cohen or random reals to a
+model of GCH. The proof (Erdős-Rado for `BP(κ)` in the ground model, transfer through the chain condition, Theorem 2 in the extension) is in
+[zfc.md](zfc.md), section 8.
 
-- *BP in the ground model.* Let `m = 2^27`, `ν ≥ c, μ` and `N = beth_{m-1}(ν)^+`, which is below `κ`. Colour the increasing `m`-tuples of `N` by the maximal
-  level (an ordinal below `μ`) of their nonempty subsets. Erdős-Rado, `N → (ν^+)^m_ν`, gives a homogeneous set of size `ν^+`.
-- *BP in the extension.* A level is decided by an antichain of fewer than `μ` conditions, and `μ` is regular. So every function into `μ` in the extension is
-  bounded by one from the ground model. Cardinals from `μ` on survive.
-- *Models.* Take GCH and `κ = ℵ_{ω₁}`. Adding `κ` Cohen or random reals is c.c.c. and gives `𝔠 = κ`. So `𝔠 = ℵ_{ω₁}` together with a positive answer to
-  Erdős 949 is consistent, if ZFC is.
+## Lean and ZFC
 
-*Reading in ZFC.* Theorems 1 and 2 are proved in Lean's type theory. The proofs only use cardinals that are sizes of subsets of `V` or their successors, and
-no universe as an object. We read them in ZFC by inspection, and this is what allows Theorem 2 to be used inside a forcing extension.
+Lean's type theory is stronger than ZFC, so a Lean proof alone does not show that Theorems 1 and 2 hold in every model of ZFC, which Corollary 3 needs
+inside the extension. [zfc.md](zfc.md) proves the regular case and Theorem 2 in ZFC, step by step after the Lean, and lists every set-theoretic fact used.
+No cardinal above `κ`, universe or large cardinal appears. So Corollary 3 gives consistency relative to ZFC alone.
 
 ## What is not covered
 

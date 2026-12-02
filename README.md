@@ -6,7 +6,7 @@
 - **Regular continuum (Lean):** yes, if the cardinality of the continuum is a regular cardinal, in particular under CH.
 - **Any continuum (Lean):** yes for every `S` whose midpoint defects are bounded below `𝔠` in the directions of large sets. Yes for every `S` if `𝔠`
   has the partition property `BP`.
-- **Some models with singular continuum (paper, from the second item):** yes in every extension with `𝔠 = κ` by a `μ`-c.c. forcing, over a model where `κ` is a
+- **Some models with singular continuum (paper, from the second item):** yes in every extension with `𝔠 = κ` by a `μ`-c.c. forcing, over a ground model in which `κ` is a
   singular strong limit of cofinality `μ > ω`. In particular after adding `ℵ_{ω₁}` Cohen or random reals to a model of GCH. So `𝔠 = ℵ_{ω₁}` together
   with a positive answer is consistent, if ZFC is.
 
@@ -22,9 +22,10 @@ Nothing here shows that it fails anywhere.
 | `Erdos949Singular.good_of_E_closed_chain` | the space is an increasing union of fewer than `κ` small subspaces closed under midpoint defects |
 | `Erdos949Singular.good_of_boundedPartition` | every sum-free `S`, if `cf κ > ω` and `BP(κ)` |
 | `Erdos949Singular.erdos_949_of_low_rank`, `erdos_949_of_boundedPartition` | the same for subsets of `ℝ`, with the conclusion of Formal Conjectures |
-| `Erdos949Singular.sharp` | what a counterexample must look like near every small subspace |
+| `Erdos949Singular.local_form` | a necessary condition on a counterexample: one small subspace `Γ` and threshold `c` such that every subspace containing `Γ` has midpoint defects of a given form |
 
-The singular part and the forcing argument are outlined in [docs/singular.md](docs/singular.md).
+The singular part and the forcing argument are outlined in [docs/singular.md](docs/singular.md). [docs/zfc.md](docs/zfc.md) proves the regular case and
+Theorem 2 in ZFC, so the forcing corollary and the claim about ZFC below do not rest on Lean's stronger type theory.
 
 No `sorry`. Axioms: `propext`, `Classical.choice`, `Quot.sound`. The kernels gruszka and nano-lean accept exports of the main theorems of both parts.
 No human has refereed the argument. AI agents refereed the singular part.
@@ -61,6 +62,8 @@ Regularity is used only to enclose small sets in small closed subspaces.
   has step 1 for countable subspaces, for every continuum, and the start of step 2: dyadic multiples of a difference that occurs `𝔠` times avoid `S`.
 - [PR 151775](https://github.com/lefttosolve2/open-math-agents/pull/151775) on open-math-agents (30 November 2026, open) also has the midpoint lemma of step 1. It also proves,
   at any continuum, the case that `|S ∩ (S − d)| ≤ κ < 𝔠` for all `d ≠ 0` outside a set of size `< 𝔠`. That is a special case of `erdos_949_of_low_rank`.
+- Good sets of every regular uncountable size up to `𝔠`, with no assumption on `𝔠`: apply `no_counterexample` to subspaces of `ℝ`. Pointed out and checked in Lean
+  by the [erdosproblemaday review](https://erdosproblemaday.com/submission/m5yv8g) of this repository (2 December 2026). So at a singular continuum only size `𝔠` itself is open.
 - P. Koszmider, *Universal matrices and strongly unbounded functions*, Math. Res. Lett. 9 (2002): models with strongly unbounded functions on `ℵ_{ω₁}`, where `BP`
   fails. The argument of Corollary 3 (chain condition plus Erdős-Rado in the ground model) is standard.
 

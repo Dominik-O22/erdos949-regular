@@ -1,9 +1,9 @@
-import Erdos949Singular.Sharp
+import Erdos949Singular.LocalForm
 
 /-!
 # Erdős 949 when the continuum is singular
 
-`no_good ⇒ sharp` (file `Sharp`) gives, for a sum-free `S` in a rational vector space `V` of uncountable size `κ`:
+`local_form` (file `LocalForm`) gives, for a sum-free `S` in a rational vector space `V` of uncountable size `κ`:
 
 * `good_of_low_rank`: a set `A` of size `κ` with `A ∪ (A + A)` off `S` exists if sets `Θ` of all sizes `< κ` have midpoint defects
   bounded below `κ` in the directions built from averages of `2 ^ 26` of their points;
@@ -38,7 +38,7 @@ theorem good_of_low_rank (S : Set V) (hS : SumFree S) (hunc : ℵ₀ < #V)
   refine hasGood_of_not_noGood fun hg => ?_
   by_cases hreg : (#V).IsRegular
   · exact no_counterexample S hS hg hreg hunc
-  obtain ⟨c, hc, Γ, hΓ, hsharp⟩ := sharp S hS hunc hg
+  obtain ⟨c, hc, Γ, hΓ, hlocal⟩ := local_form S hS hunc hg
   have hlim : ∀ c < #V, Order.succ c < #V := by
     intro c hc
     refine lt_of_le_of_ne (Order.succ_le_of_lt hc) fun heq => hreg ?_
@@ -79,7 +79,7 @@ theorem good_of_low_rank (S : Set V) (hS : SumFree S) (hunc : ℵ₀ < #V)
       exact congrArg _ (congrArg Set.Elem (eq_univ_of_forall hcon : (w : Set V) = Set.univ))
     exact absurd hw (hwV ▸ lt_irrefl _)
   have hsub : X ⊆ (w : Set V) := Submodule.subset_span
-  obtain ⟨p, hp, v, hv, x, hx, y, hy, hbad⟩ := hsharp w (fun g hg => hsub (Or.inl (Or.inl hg))) Θ
+  obtain ⟨p, hp, v, hv, x, hx, y, hy, hbad⟩ := hlocal w (fun g hg => hsub (Or.inl (Or.inl hg))) Θ
     (fun θ hθ => hsub (Or.inl (Or.inr hθ))) (by rw [hΘ]; exact Order.lt_succ c) e he
   have hmem : (p : ℚ) • (e + v) ∈ w := hsub (Or.inr (mem_iUnion.2 ⟨⟨⟨(x, y), hx, hy⟩, p⟩, hbad⟩))
   have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast hp
